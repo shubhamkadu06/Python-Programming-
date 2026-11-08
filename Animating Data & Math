@@ -1,0 +1,28 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+# 1. Set up the figure and axis boundaries
+fig, ax = plt.subplots()
+ax.set_xlim(0, 4)
+ax.set_ylim(-2, 2)
+
+# 2. Initialize an empty line object that will change over time
+line, = ax.plot([], [], lw=3, color='blue')
+
+# 3. Create the data points (X-axis stays constant)
+x = np.linspace(0, 4, 1000)
+
+# 4. Define the update function called for every new frame
+def update(frame):
+    # Shift the sine wave slightly using the frame number
+    y = np.sin(2 * np.pi * (x - 0.02 * frame))
+    line.set_data(x, y)
+    return line,
+
+# 5. Run the animation (interval is in milliseconds)
+ani = FuncAnimation(fig, update, frames=200, interval=20, blit=True)
+
+plt.title("Moving Sine Wave Animation")
+plt.grid(True)
+plt.show()
